@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="background-color: #000000;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Watchlist - Filmes e Séries</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body style="background-color: #000000; color: #e2e8f0;">
+
+  <header>
+    <h1>Minha Watchlist</h1>
+    <button 
+      type="button" 
+      id="btn-toggle-form" 
+      class="btn-cobalto" 
+      aria-expanded="false" 
+      aria-controls="secao-formulario"
+    >
+      + Adicionar Filme ou Série
+    </button>
+  </header>
+
+  <main>
+    <!-- Formulário (Inicia oculto até clicar no botão acima) -->
+    <section id="secao-formulario" class="formulario-section oculto" aria-labelledby="titulo-form">
+      <div class="topo-form">
+        <h2 id="titulo-form">Novo Cadastro</h2>
+        <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
+      </div>
+      
+      <form id="form-catalogo">
+        <input type="hidden" id="item-id">
+
+        <fieldset class="grupo-tipo">
+          <legend>Tipo de obra:</legend>
+          <div class="opcoes-radio">
+            <div class="radio-card">
+              <input type="radio" id="tipo-filme" name="tipo" value="Filme" class="sr-only" checked required>
+              <label for="tipo-filme" class="btn-radio-label">🎬 Filme</label>
+            </div>
+
+            <div class="radio-card">
+              <input type="radio" id="tipo-serie" name="tipo" value="Série" class="sr-only">
+              <label for="tipo-serie" class="btn-radio-label">📺 Série</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <label for="titulo">Título:</label>
+        <input type="text" id="titulo" placeholder="Ex: Interestelar ou Dark" required>
+
+        <label for="data-lancamento">Data de lançamento:</label>
+        <input type="date" id="data-lancamento" required>
+
+        <label for="genero">Gêneros / Categorias:</label>
+        <input 
+          type="text" 
+          id="genero" 
+          aria-describedby="dica-genero"
+          placeholder="Ex: Ficção Científica, Drama, Suspense" 
+          required
+        >
+        <small id="dica-genero" class="texto-ajuda">
+          Para mais de uma categoria, separe usando vírgula. Novas categorias entram no filtro automaticamente.
+        </small>
+
+        <label for="plataforma">Onde assistir (Plataformas):</label>
+        <input 
+          type="text" 
+          id="plataforma" 
+          list="sugestoes-plataformas" 
+          aria-describedby="dica-plataforma"
+          placeholder="Ex: Netflix, Prime Video" 
+          required
+        >
+        <small id="dica-plataforma" class="texto-ajuda">
+          Se estiver em mais de uma plataforma, separe usando vírgula.
+        </small>
+        <datalist id="sugestoes-plataformas">
+          <option value="Netflix">
+          <option value="Prime Video">
+          <option value="Disney+">
+          <option value="Max">
+          <option value="Apple TV+">
+        </datalist>
+
+        <label for="nota">Nota (1 a 5):</label>
+        <input type="number" id="nota" min="1" max="5" placeholder="De 1 a 5" required>
+
+        <button type="submit" id="btn-salvar" class="btn-cobalto">Salvar no Catálogo</button>
+      </form>
+    </section>
+
+    <!-- Resumo, Filtros, Ordenação e Lista -->
+    <section class="lista-section" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista" class="sr-only">Catálogo Cadastrado</h2>
+
+      <div class="resumo">
+        <p>
+          Total exibido: <strong id="total-itens">0</strong> | 
+          Média das notas: <strong id="media-notas">0.0</strong> de 5
+        </p>
+      </div>
+
+      <!-- Barra de Filtros e Ordenação -->
+      <div class="controles-lista">
+        <div class="campo-controle">
+          <label for="filtro-categoria">Categoria:</label>
+          <select id="filtro-categoria">
+            <option value="Todas">Todas as categorias</option>
+          </select>
+        </div>
+
+        <div class="campo-controle">
+          <label for="filtro-plataforma">Plataforma:</label>
+          <select id="filtro-plataforma">
+            <option value="Todas">Todas as plataformas</option>
+          </select>
+        </div>
+
+        <div class="campo-controle">
+          <label for="ordenar-por">Ordenar por:</label>
+          <select id="ordenar-por">
+            <option value="data-cadastro">Data de cadastro</option>
+            <option value="data-lancamento">Data de lançamento</option>
+            <option value="nome">Nome (Alfabética)</option>
+          </select>
+        </div>
+
+        <div class="campo-controle">
+          <span class="label-visual" aria-hidden="true">Direção:</span>
+          <button 
+            type="button" 
+            id="btn-direcao" 
+            class="btn-secundario btn-direcao"
+            aria-pressed="true"
+          >
+            ↓ Decrescente
+          </button>
+        </div>
+      </div>
+
+      <!-- Avisos sonoros para NVDA e TalkBack -->
+      <div id="aviso-acessibilidade" class="sr-only" role="status" aria-live="polite"></div>
+
+      <ul id="lista-catalogo">
+        <!-- Preenchido via JavaScript -->
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Desenvolvimento Web I - CRUD com LocalStorage</p>
+  </footer>
+
+  <script src="JS/script.js"></script>
+</body>
+</html>
